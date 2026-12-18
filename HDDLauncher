@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+RESOURCE="$(cd "$(dirname "$0")/../Resources" && pwd)"
+DATA="$HOME/Library/Application Support/Deepaks HDD Engineering Sheets V31"
+mkdir -p "$DATA"
+if [ -f "$DATA/index.html" ] && [ ! -f "$DATA/index.pre-v32.html" ]; then cp "$DATA/index.html" "$DATA/index.pre-v32.html"; fi
+cp "$RESOURCE/index.html" "$DATA/index.html.new"
+mv -f "$DATA/index.html.new" "$DATA/index.html"
+URL="$(/usr/bin/perl -e 'use strict; my $s=$ARGV[0]; $s =~ s/([^A-Za-z0-9_\.~\/-])/sprintf("%%%02X",ord($1))/ge; print "file://$s";' "$DATA/index.html")"
+for BROWSER in '/Applications/Google Chrome.app' '/Applications/Microsoft Edge.app' "$HOME/Applications/Google Chrome.app" "$HOME/Applications/Microsoft Edge.app"; do
+ if [ -d "$BROWSER" ]; then
+  /usr/bin/open -n -a "$BROWSER" --args "--app=$URL" "--user-data-dir=$DATA/BrowserProfile"
+  exit 0
+ fi
+done
+/usr/bin/open -a Safari "$DATA/index.html"

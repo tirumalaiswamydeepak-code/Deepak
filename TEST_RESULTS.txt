@@ -1,0 +1,32 @@
+PASS Embedded V3.2.0 starts
+PASS Actual uploaded backup project count preserved
+PASS R2 and V3.2 project data match byte for byte after normal initialization
+PASS R2 and V3.2 engineering calculation snapshots match for uploaded projects
+PASS Three built-in samples produce identical calculation snapshots
+PASS All original navigation entries preserved
+PASS Publisher key enrolled and fingerprint matches
+PASS Invalid signature rejected
+PASS Modified payload rejected
+PASS Valid signed offline package verified
+PASS Verified install commits engine and previous version
+PASS Automatic pre-update snapshot retained
+PASS Stored release verified and executed after restart
+PASS Projects unchanged after update
+PASS Same-version update blocked
+PASS Safe mode bypasses installed update
+PASS Rollback returns to embedded version
+PASS Rollback preserves current projects
+PASS Non-HTTPS feed rejected
+PASS HTTPS feed accepted
+PASS Simulated HTTPS release retrieval uses same verification path
+PASS Original JSON import adds every project
+PASS Stored tampered update falls back to embedded baseline
+TOTAL 23 checks passed. DOM and network mocked; cryptography and calculations real.
+
+Browser/OS testing limitations:
+- Headless Chromium launch attempted, but the local Chromium executable target was missing.
+- Node VM tested source JavaScript with mocked DOM and network, real WebCrypto and real calculation functions.
+- Mac launcher syntax checked; Windows launcher is not executed on Windows.
+- PWA script syntax checked; service worker behavior not tested on iOS.
+- Actual uploaded backup was used read-only in tests; no private project data is included in deliverables.
+- No production release endpoint or signer configured.
